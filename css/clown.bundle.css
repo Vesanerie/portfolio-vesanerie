@@ -1,0 +1,444 @@
+/* ============================================================
+   FICHIER GENERE PAR build-css.py, NE PAS EDITER A LA MAIN.
+   Editer les fichiers sources puis relancer : python3 build-css.py
+   Genere le 2026-12-01 19:14
+   ============================================================ */
+
+/* ----- css/variables.css ----- */
+/* ===== CSS Custom Properties ===== */
+
+:root {
+  /* Light mode */
+  --bg: #f0ece4;
+  --bg-card: #f8f5ee;
+  --text: #111;
+  --text-muted: #666;
+  --border: #111;
+  --switch-bg: #ddd;
+  --switch-dot: #111;
+  /* Cards that stay light in dark mode */
+  --card-keep-bg: #f8f5ee;
+  --card-keep-text: #111;
+  --card-keep-muted: #666;
+  --card-keep-border: #111;
+  --card-keep-shadow: #111;
+}
+
+[data-theme="dark"] {
+  --bg: #0e0e0e;
+  --bg-card: #1a1a1a;
+  --text: #f0ece4;
+  --text-muted: #999;
+  --border: #f0ece4;
+  --switch-bg: #333;
+  --switch-dot: #f0ece4;
+  --card-keep-bg: #f8f5ee;
+  --card-keep-text: #111;
+  --card-keep-muted: #666;
+  --card-keep-border: #111;
+  --card-keep-shadow: #111;
+}
+
+/* Kill transitions during theme switch to prevent lag */
+.theme-switching,
+.theme-switching *,
+.theme-switching *::before,
+.theme-switching *::after {
+  transition: none !important;
+}
+
+/* ----- css/base.css ----- */
+/* ===== Reset & Base ===== */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+.hidden { display: none !important; }
+.skip-link { position: absolute; top: -100%; left: 0; background: var(--bg); color: var(--text); padding: 8px 16px; z-index: 9999; font-size: 14px; }
+.skip-link:focus { top: 0; }
+button:focus-visible, [role="button"]:focus-visible { outline: 2px solid var(--text); outline-offset: 2px; }
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); border: 0; }
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'Special Elite', serif;
+  min-height: 100vh;
+  position: relative;
+}
+
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background: url('https://pub-43a141f7a8b84a30a90fcc01da2114ca.r2.dev/Texture_landscape.webp') repeat;
+  background-size: 600px;
+  opacity: 1;
+}
+
+a { color: inherit; text-decoration: none; }
+
+.landing, .pile-view, .tech-page, .music-page, .book-view { position: relative; z-index: 1; }
+
+/* ===== Background Slideshow ===== */
+.bg-slideshow {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+}
+
+.bg-slideshow img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+  transition: opacity 1.5s ease;
+  will-change: opacity;
+  contain: strict;
+}
+
+.bg-slideshow img.active {
+  opacity: 0.06;
+}
+
+/* ===== Back Link ===== */
+.back-link {
+  position: fixed;
+  top: 20px;
+  left: 20px;
+  z-index: 999;
+  font-family: 'Bangers', sans-serif;
+  font-size: 18px;
+  letter-spacing: 2px;
+  border: 2px solid var(--border);
+  background: var(--bg-card);
+  transition: transform 0.2s, box-shadow 0.2s;
+  display: block;
+  text-decoration: none;
+  color: var(--text);
+  padding: 10px 18px;
+}
+.back-link:hover {
+  transform: translateY(-2px);
+  box-shadow: 4px 4px 0 var(--border);
+}
+
+/* ===== Legal Link ===== */
+.legal-link {
+  position: fixed;
+  bottom: 10px;
+  right: 10px;
+  z-index: 998;
+  font-family: 'Special Elite', serif;
+  font-size: 10px;
+  color: var(--text-muted);
+  opacity: 0.5;
+  text-decoration: none;
+  transition: opacity 0.2s;
+}
+.legal-link:hover {
+  opacity: 1;
+}
+
+/* ===== Card Logo (shared) ===== */
+.card-logo {
+  width: 12px;
+  height: 12px;
+  object-fit: contain;
+  vertical-align: middle;
+  margin-right: 4px;
+  mix-blend-mode: multiply;
+}
+
+[data-theme="dark"] .card-logo {
+  mix-blend-mode: screen;
+}
+
+@media (max-width: 600px) {
+  .back-link { font-size: 14px; padding: 10px 16px; top: 10px; left: 10px; }
+  .legal-link { bottom: 6px; right: 6px; font-size: 9px; }
+}
+
+/* ----- css/components/theme-toggle.css ----- */
+/* ===== Theme Switch ===== */
+.theme-toggle {
+  all: unset;
+  box-sizing: border-box;
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  left: auto;
+  z-index: 999;
+  cursor: pointer;
+  width: 52px;
+  height: 28px;
+  background: var(--switch-bg);
+  border: 2px solid var(--border);
+  border-radius: 4px;
+  display: flex;
+  align-items: center;
+  padding: 2px;
+  transition: background 0.3s;
+}
+
+.theme-toggle .dot {
+  width: 20px;
+  height: 20px;
+  background: var(--switch-dot);
+  border-radius: 2px;
+  transition: transform 0.3s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+}
+
+[data-theme="dark"] .theme-toggle .dot {
+  transform: translateX(24px);
+}
+
+@media (max-width: 600px) {
+  .theme-toggle { top: 12px; right: 12px; width: 48px; height: 28px; }
+  .theme-toggle .dot { width: 20px; height: 20px; }
+  [data-theme="dark"] .theme-toggle .dot { transform: translateX(20px); }
+}
+
+/* ----- css/components/scroll.css ----- */
+/* ===== Scroll to Top ===== */
+.scroll-top {
+  position: fixed;
+  bottom: 20px;
+  left: 20px;
+  z-index: 998;
+  width: 44px;
+  height: 44px;
+  border: 2px solid var(--border);
+  background: var(--bg-card);
+  color: var(--text);
+  font-size: 20px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s, transform 0.2s, box-shadow 0.2s;
+}
+.scroll-top.visible {
+  opacity: 1;
+  pointer-events: auto;
+}
+.scroll-top:hover {
+  transform: translateY(-3px);
+  box-shadow: 4px 4px 0 var(--border);
+}
+
+/* ===== Scroll Reveal ===== */
+.reveal {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity 0.6s ease, transform 0.6s ease;
+}
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Pile items: fade-in without overriding custom transforms */
+.pile-reveal {
+  opacity: 0;
+  transition: opacity 0.5s ease;
+}
+.pile-reveal.visible {
+  opacity: 1;
+}
+
+@media (max-width: 600px) {
+  .scroll-top {
+    bottom: 12px;
+    left: 64px;
+    width: 44px;
+    height: 44px;
+    font-size: 18px;
+  }
+}
+
+/* ----- css/components/clown.css ----- */
+/* ========================================
+   PAGE CLOWN (Zinzinul)
+   ======================================== */
+
+.clown-page {
+  position: relative;
+  z-index: 1;
+  max-width: 1040px;
+  margin: 0 auto;
+  padding: 90px 20px 80px;
+}
+
+.clown-head {
+  text-align: center;
+  margin-bottom: 48px;
+}
+
+.clown-title {
+  font-family: 'Bangers', sans-serif;
+  font-size: clamp(56px, 11vw, 120px);
+  letter-spacing: 6px;
+  line-height: 0.9;
+  color: var(--text);
+}
+
+.clown-title .clown-nez {
+  display: inline-block;
+  width: 0.62em;
+  height: 0.62em;
+  border-radius: 50%;
+  background: #d8121b;
+  border: 3px solid var(--border);
+  box-shadow: 4px 4px 0 0 var(--border);
+  vertical-align: 0.06em;
+  margin: 0 0.04em;
+}
+
+.clown-sub {
+  font-family: 'Special Elite', serif;
+  font-size: 15px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  margin-top: 14px;
+}
+
+.clown-intro {
+  font-family: 'Special Elite', serif;
+  font-size: 16px;
+  line-height: 1.8;
+  max-width: 620px;
+  margin: 22px auto 0;
+  color: var(--text);
+}
+
+.clown-section-title {
+  font-family: 'Bangers', sans-serif;
+  font-size: 30px;
+  letter-spacing: 3px;
+  margin: 0 0 16px;
+  color: var(--text);
+}
+
+.clown-legende {
+  font-family: 'Special Elite', serif;
+  font-size: 13px;
+  color: var(--text-muted);
+  margin-top: 12px;
+}
+
+/* Video */
+.clown-video {
+  margin-bottom: 64px;
+}
+
+.clown-video-cadre {
+  border: 3px solid var(--border);
+  box-shadow: 8px 8px 0 0 var(--border);
+  background: #000;
+  line-height: 0;
+}
+
+.clown-video-cadre video {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  display: block;
+}
+
+/* Photos : une grande en tete, les trois verticales cote a cote,
+   puis les horizontales deux par deux (pas de trou de colonnes) */
+.clown-grille {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 16px;
+}
+.clown-photo { grid-column: span 3; }
+.clown-photo.large { grid-column: 1 / -1; }
+.clown-photo.verticale { grid-column: span 2; }
+.clown-photo.portrait img { aspect-ratio: 4 / 5; object-fit: cover; object-position: center 30%; }
+.clown-photos + .clown-photos { margin-top: 56px; }
+
+.clown-photo {
+  display: block;
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  border: 3px solid var(--border);
+  box-shadow: 4px 4px 0 0 var(--border);
+  background: var(--bg-card);
+  cursor: zoom-in;
+  overflow: hidden;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.clown-photo:hover {
+  transform: translateY(-4px);
+  box-shadow: 8px 8px 0 0 var(--border);
+}
+
+.clown-photo img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+/* Lightbox */
+.clown-lightbox[hidden] { display: none !important; }
+
+.clown-lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 2000;
+  background: rgba(10, 10, 10, 0.92);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 30px;
+  cursor: zoom-out;
+}
+
+.clown-lightbox img {
+  max-width: 100%;
+  max-height: 100%;
+  border: 3px solid #f0ece4;
+  box-shadow: 8px 8px 0 0 #d8121b;
+}
+
+.clown-lb-btn {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  font-family: 'Bangers', sans-serif;
+  font-size: 34px;
+  color: #f0ece4;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 20px;
+}
+.clown-lb-prev { left: 4px; }
+.clown-lb-next { right: 4px; }
+.clown-lb-close {
+  top: 10px;
+  right: 10px;
+  transform: none;
+  font-size: 28px;
+}
+
+@media (max-width: 768px) {
+  .clown-page { padding: 70px 14px 60px; }
+  .clown-grille { gap: 10px; }
+  .clown-photo { border-width: 2px; box-shadow: 3px 3px 0 0 var(--border); }
+  .clown-video-cadre { box-shadow: 4px 4px 0 0 var(--border); border-width: 2px; }
+  .clown-intro { font-size: 14px; }
+}

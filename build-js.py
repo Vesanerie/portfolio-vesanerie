@@ -40,6 +40,7 @@ BUNDLES = {
     ], True),
     'js/tech.bundle.js': (['js/main.js', 'js/tech.js'], False),
     'js/music.bundle.js': (['js/main.js', 'js/music.js'], False),
+    'js/clown.bundle.js': (['js/main.js', 'js/clown.js'], False),
 }
 
 RE_IMPORT = re.compile(r'^\s*import\s.*?;\s*$', re.M)

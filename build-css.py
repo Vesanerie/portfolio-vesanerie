@@ -49,6 +49,10 @@ BUNDLES = {
         'css/components/scroll.css',
         'css/music.css',
     ],
+    'css/clown.bundle.css': COMMUN + [
+        'css/components/scroll.css',
+        'css/components/clown.css',
+    ],
     'css/mentions.bundle.css': COMMUN + ['css/components/mentions.css'],
     'css/erreur.bundle.css': COMMUN + ['css/components/error-page.css'],
 }
