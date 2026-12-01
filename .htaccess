@@ -8,3 +8,17 @@ ErrorDocument 404 /404.html
   RewriteCond %{HTTP:X-Forwarded-Proto} !https
   RewriteRule ^(.*)$ https://%{HTTP_HOST}%{REQUEST_URI} [R=301,L]
 </IfModule>
+
+# Cache navigateur : sans ces lignes, chaque visite redemandait chaque image
+# et chaque police au serveur (et O2Switch renvoie des 429 au-dela d'un certain
+# nombre). Polices : un an, elles ne changent jamais sous le meme nom.
+# Images : 7 jours. CSS, JS et HTML ne sont pas touches (pas d'empreinte
+# dans leurs noms, ils doivent rester frais apres chaque mise en ligne).
+<IfModule mod_headers.c>
+  <FilesMatch "\.woff2$">
+    Header set Cache-Control "public, max-age=31536000, immutable"
+  </FilesMatch>
+  <FilesMatch "\.(webp|jpe?g|png|gif|svg|ico)$">
+    Header set Cache-Control "public, max-age=604800"
+  </FilesMatch>
+</IfModule>

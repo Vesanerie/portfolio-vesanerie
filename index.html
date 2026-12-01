@@ -48,15 +48,14 @@
   }
   </script>
   <link rel="preconnect" href="https://pub-43a141f7a8b84a30a90fcc01da2114ca.r2.dev" crossorigin>
-  <link rel="preload" as="image" href="https://pub-43a141f7a8b84a30a90fcc01da2114ca.r2.dev/Texture_landscape.webp">
+  <link rel="preload" as="image" href="https://pub-43a141f7a8b84a30a90fcc01da2114ca.r2.dev/Texture_landscape-v2.webp">
   <link rel="manifest" href="/manifest.json">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Vesanerie — Valentin Mardoukhaev | Portfolio">
   <meta name="twitter:description" content="Designer graphique, developpeur et auto-editeur. Fanzines, identites visuelles, motion design, IA generative.">
   <meta name="twitter:image" content="https://pub-43a141f7a8b84a30a90fcc01da2114ca.r2.dev/Vesanerie_portfolio_og.jpg">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Bangers&family=Special+Elite&display=swap" rel="stylesheet">
+  <link rel="preload" as="font" type="font/woff2" href="/fonts/special-elite-latin.woff2" crossorigin>
+  <link rel="preload" as="font" type="font/woff2" href="/fonts/bangers-latin.woff2" crossorigin>
   <!-- Un seul fichier, genere par build-css.py : O2Switch renvoie des 429 quand la
        page reclame trop de fichiers d'un coup, et la home s'affichait sans styles
        pour un visiteur sans cache. Ne pas re-eclater en plusieurs <link>. -->
@@ -255,16 +254,16 @@
     // Background slideshow — lazy: only 2 images in DOM at a time
     (function() {
       var urls = [
-        'https://pub-43a141f7a8b84a30a90fcc01da2114ca.r2.dev/Art/dessin%20vrac/BD%20guerre%20P1.webp',
-        'https://pub-43a141f7a8b84a30a90fcc01da2114ca.r2.dev/Art/dessin%20vrac/Kevin%20de%20BRUYERE.webp',
-        'https://pub-43a141f7a8b84a30a90fcc01da2114ca.r2.dev/Art/dessin%20vrac/Portrait%202.webp',
-        'https://pub-43a141f7a8b84a30a90fcc01da2114ca.r2.dev/Art/dessin%20vrac/Ananas.webp',
-        'https://pub-43a141f7a8b84a30a90fcc01da2114ca.r2.dev/Art/dessin%20vrac/Big%20Brain.webp',
-        'https://pub-43a141f7a8b84a30a90fcc01da2114ca.r2.dev/Art/dessin%20vrac/Big%20Ears.webp',
-        'https://pub-43a141f7a8b84a30a90fcc01da2114ca.r2.dev/Art/dessin%20vrac/Casse-Toi.webp',
-        'https://pub-43a141f7a8b84a30a90fcc01da2114ca.r2.dev/Art/dessin%20vrac/Fusil-Moi.webp',
-        'https://pub-43a141f7a8b84a30a90fcc01da2114ca.r2.dev/Art/dessin%20vrac/Roger-Rabbit.webp',
-        'https://pub-43a141f7a8b84a30a90fcc01da2114ca.r2.dev/Art/dessin%20vrac/dessin%202.webp'
+        'https://pub-43a141f7a8b84a30a90fcc01da2114ca.r2.dev/bg/BD-guerre-P1.webp',
+        'https://pub-43a141f7a8b84a30a90fcc01da2114ca.r2.dev/bg/Kevin-de-BRUYERE.webp',
+        'https://pub-43a141f7a8b84a30a90fcc01da2114ca.r2.dev/bg/Portrait-2.webp',
+        'https://pub-43a141f7a8b84a30a90fcc01da2114ca.r2.dev/bg/Ananas.webp',
+        'https://pub-43a141f7a8b84a30a90fcc01da2114ca.r2.dev/bg/Big-Brain.webp',
+        'https://pub-43a141f7a8b84a30a90fcc01da2114ca.r2.dev/bg/Big-Ears.webp',
+        'https://pub-43a141f7a8b84a30a90fcc01da2114ca.r2.dev/bg/Casse-Toi.webp',
+        'https://pub-43a141f7a8b84a30a90fcc01da2114ca.r2.dev/bg/Fusil-Moi.webp',
+        'https://pub-43a141f7a8b84a30a90fcc01da2114ca.r2.dev/bg/Roger-Rabbit.webp',
+        'https://pub-43a141f7a8b84a30a90fcc01da2114ca.r2.dev/bg/dessin-2.webp'
       ];
       var container = document.getElementById('bg-slideshow');
       if (!container) return;
