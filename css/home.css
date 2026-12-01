@@ -1,7 +1,7 @@
 /* ============================================================
    FICHIER GENERE PAR build-css.py, NE PAS EDITER A LA MAIN.
    Editer les fichiers sources puis relancer : python3 build-css.py
-   Genere le 2026-12-01 19:20
+   Genere le 2026-12-01 19:24
    ============================================================ */
 
 /* ----- css/variables.css ----- */
@@ -552,6 +552,7 @@ a { color: inherit; text-decoration: none; }
 .landing-card:nth-child(1) { animation-delay: 1.6s; }
 .landing-card:nth-child(2) { animation-delay: 1.8s; }
 .landing-card:nth-child(3) { animation-delay: 2.0s; }
+.landing-card:nth-child(4) { animation-delay: 2.2s; }
 
 @keyframes cardDrop {
   from {
